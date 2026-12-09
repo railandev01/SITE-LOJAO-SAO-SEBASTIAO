@@ -8,5 +8,6 @@ insert into loja_produtos (id, nome, preco, ativo) values
   ('vestido-longo-estampado', 'Vestido longo estampado', 159.90, true),
   ('camiseta-azul-royal', 'Camiseta texturizada azul royal', 69.90, true),
   ('camisa-botao-azul-marinho', 'Camisa de botão texturizada azul-marinho', 119.90, true),
-  ('conjunto-fitness-roxo', 'Conjunto fitness top e short', 99.90, true)
+  ('conjunto-fitness-roxo', 'Conjunto fitness top e short', 99.90, true),
+  ('macaquinho-marinho', 'Macaquinho fitness azul-marinho', 89.90, true)
 on conflict (id) do nothing;
