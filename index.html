@@ -442,6 +442,45 @@ header .menu-trigger{top:calc(env(safe-area-inset-top,0px) + var(--mt,0px) + 6px
 #app .grid,#app .prod{animation:ent .4s both}@keyframes ent{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="design-v5">
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap");
+:root{--red:#d61a26;--vinho:#7d0f1a;--ink:#2a1a1c;--mut:#6e5c5e;--line:#efd9d9;--fr:#f7f1f0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+/* uma família de títulos só, em caixa normal */
+h1,.prod h1,.look-heading h1{font-family:"Bricolage Grotesque",Inter,sans-serif;text-transform:none;letter-spacing:-.01em;font-weight:700}
+h1{font-size:clamp(28px,5vw,40px);color:var(--vinho)}
+.prod h1{font-size:clamp(26px,4vw,36px);color:var(--ink)}
+h1::after{width:40px;height:3px;background:var(--red);border-radius:2px}
+.modal h2,.serif,.look h2,.drawer-heading h2,.fbrand{font-family:"Bricolage Grotesque",Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important}
+.modal h2{font-size:24px}.look h2{font-size:20px!important;color:var(--vinho)!important}
+.look-category span{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
+.look-category small{font-family:Inter,sans-serif}
+/* fim das letras maiúsculas espaçadas */
+.chip,nav button,.btn,.back,.lab,.cap,.wab,.topaviso,.selo,.fgrid h3,header .hl{text-transform:none!important;letter-spacing:.01em!important}
+.chip,nav button{font-size:14px}.chips.sm .chip{font-size:13px}
+.lab{font-size:14px;color:var(--ink)}.cap{font-size:12px}.back{font-size:14px}
+.topaviso{font-size:12px}.selo{font-size:11px;font-weight:700}
+.fgrid h3{font:600 13px Inter,sans-serif;opacity:.9}
+/* botões em pílula, mesma forma dos filtros */
+.btn{font-size:15px;font-weight:600;border-radius:999px}
+.btn.sec{border-color:var(--red);color:var(--red)}
+.wab{font-size:13px!important;padding:8px 16px!important}
+.acts .btn{font-size:13px;letter-spacing:0}
+/* o preço vira etiqueta de loja */
+.card .pr{display:inline-block;position:relative;margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;letter-spacing:0;padding:5px 12px 5px 20px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.card .pr::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff}
+.card .nm{font-family:Inter,sans-serif;font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink)}
+.fav{color:var(--red)}.fav.on{color:#fff}
+/* fundos das fotos e menu sem tom creme */
+.frame,.line img,.li img,.slot img,.slot .em{background:var(--fr)}
+#drawer{background:#fff;color:var(--ink)}.drawer-heading h2{color:var(--red)!important}
+footer{background:var(--vinho)}
+/* foco visível no teclado */
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+header :focus-visible,footer :focus-visible{outline-color:#fff}
+/* movimento só quando a pessoa age */
+.card:hover{transform:none}#app .grid,#app .prod{animation:none}
+</style>
 <script>
 (function(){
 var app=document.getElementById("app"),$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
