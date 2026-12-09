@@ -745,6 +745,32 @@ main:has(.hb){padding-top:clamp(16px,2.4vw,32px)}
 .cx-pf b{font-size:17px;color:var(--ink)}
 .cx-vazio{text-align:center;padding:26px 0}.cx-vazio .btn{width:auto;padding:0 28px;height:48px}
 @media(max-width:700px){.topo-r .ib{padding:6px 4px}.cx-ped{padding:16px}.cx-etapas li{font-size:11px}}
+
+/* avaliação */
+.av-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:14px 16px;border-radius:12px;background:#fdf3f3}
+.av-cta div{display:grid;gap:2px}.av-cta b{font-size:15px}.av-cta span{font-size:13px;color:var(--mut)}
+.av-cta .btn{width:auto;margin:0;padding:0 18px;height:44px;font-size:14px;white-space:nowrap}
+.av-feita{margin-top:14px;padding:14px 16px;border-radius:12px;background:#eaf7ee;color:#14532d;display:grid;gap:6px;font-size:14px}
+.av-feita div{display:flex;justify-content:space-between;gap:10px}.av-feita p{margin:4px 0 0;font-style:italic;color:#24563a}
+.av-mini{color:#e8a317;letter-spacing:2px;font-size:15px}.av-mini i{color:#d9cfcf;font-style:normal}
+.av h2{margin-bottom:4px}
+.av-g{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:16px 0 4px;text-align:center}
+.av-g legend{float:left;width:100%;padding:0;font:700 17px/1.2 Inter,sans-serif;color:var(--ink)}
+.av-g p{clear:both;margin:4px 0 8px;font-size:13.5px;color:var(--mut)}
+.av-est{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.av-est input{position:absolute;opacity:0;width:1px;height:1px}
+.av-est label{font-size:40px;line-height:1;color:#ddd2d2;cursor:pointer;padding:2px 3px;transition:transform .12s,color .12s}
+.av-est label:hover,.av-est label:hover~label,.av-est input:checked~label{color:#e8a317}
+.av-est input:focus-visible+label{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.av-est label:active{transform:scale(1.15)}
+.av-txt{display:block;min-height:20px;font-size:13.5px;font-weight:600;color:#b36b00}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.av-com{display:grid;gap:6px;margin-top:16px;font-size:14px;font-weight:600}.av-com small{font-weight:400;color:var(--mut)}
+.av-com textarea{font-size:16px;min-height:84px}
+.av-ok{text-align:center}.av-ok-i{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:#eaf7ee;color:#1f7a3f;font-size:34px;line-height:64px;font-weight:700}
+.av-ok h2{color:#14532d!important}
+@media(prefers-reduced-motion:reduce){.av-est label{transition:none}}
+@media(max-width:480px){.av-cta{flex-direction:column;align-items:stretch}.av-cta .btn{width:100%}}
 /* faixa de vantagens em carrossel contínuo */
 .beneficios{display:block!important;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
 .bn-track{display:flex;width:max-content;animation:bn 38s linear infinite;will-change:transform}
@@ -838,7 +864,7 @@ enhance();
 /* ===== contas de clientes (Supabase Auth) ===== */
 const AUTH_KEY="lss_sessao";
 let sessao=null;try{sessao=JSON.parse(localStorage.getItem(AUTH_KEY))||null}catch(e){}
-let pedidosTimer=null;
+let pedidosTimer=null,avaliacoes={};
 const ST={pending:["Pedido recebido",1],awaiting_payment:["Aguardando pagamento",1],paid:["Pagamento confirmado",2],processing:["Em preparação",2],ready:["Pronto para retirar",3],shipped:["Saiu para entrega",3],completed:["Concluído",4],cancelled:["Cancelado",0]};
 function nomeCliente(){const m=sessao&&sessao.user&&sessao.user.user_metadata||{};return (m.nome||"").trim()}
 function atualizaConta(){
@@ -905,7 +931,7 @@ function pedidoHTML(o){
  const etapas=["Recebido","Em preparação",ret?"Pronto para retirar":"A caminho","Concluído"];
  const barra=o.status==="cancelled"?`<p class="cx-cancel">Este pedido foi cancelado. Em caso de dúvida, fale com a loja pelo WhatsApp.</p>`:`<ol class="cx-etapas">${etapas.map((t,k)=>`<li class="${k<passo?"ok":""}${k===passo-1?" agora":""}">${t}</li>`).join("")}</ol>`;
  const itens=(o.items||[]).map(i=>`<li>${i.qty}× ${esc(i.name)} <small>(${esc(i.size||"")})</small></li>`).join("");
- return `<article class="cx-ped"><div class="cx-ph"><div><b>Pedido ${esc(o.order_number)}</b><span>${dataBR(o.created_at)}</span></div><span class="cx-st s-${esc(o.status)}">${esc(st[0])}</span></div>${barra}<ul class="cx-itens">${itens}</ul><div class="cx-pf"><span>${ret?"Retirada na loja":"Entrega em casa"}</span><b>${money(+o.total)}</b></div></article>`;
+ return `<article class="cx-ped"><div class="cx-ph"><div><b>Pedido ${esc(o.order_number)}</b><span>${dataBR(o.created_at)}</span></div><span class="cx-st s-${esc(o.status)}">${esc(st[0])}</span></div>${barra}<ul class="cx-itens">${itens}</ul><div class="cx-pf"><span>${ret?"Retirada na loja":"Entrega em casa"}</span><b>${money(+o.total)}</b></div>${o.status==="completed"?avaliacaoHTML(o):""}</article>`;
 }
 async function carregarPedidos(){
  const box=document.getElementById("cx-pedidos");if(!box||!sessao)return;
@@ -915,6 +941,7 @@ async function carregarPedidos(){
   const r=await fetch(SB+"/rest/v1/orders?select=order_number,status,fulfillment,total,items,created_at&customer_id=eq."+encodeURIComponent(sessao.user.id)+"&order=created_at.desc&limit=50",{headers:{apikey:SBKEY,Authorization:"Bearer "+tk},cache:"no-store"});
   if(!r.ok)throw Error(r.status);
   const rows=await r.json();
+  avaliacoes={};try{const ra=await fetch(SB+"/rest/v1/loja_avaliacoes?select=order_number,nota_entrega,nota_site,comentario&customer_id=eq."+encodeURIComponent(sessao.user.id),{headers:{apikey:SBKEY,Authorization:"Bearer "+tk},cache:"no-store"});if(ra.ok)(await ra.json()).forEach(a=>avaliacoes[a.order_number]=a)}catch(e){}
   const b=document.getElementById("cx-pedidos");if(!b)return;
   b.innerHTML=rows.length?rows.map(pedidoHTML).join(""):`<div class="cx-vazio"><p>Você ainda não fez nenhum pedido.</p><button class="btn" data-act="home">Ver a coleção</button></div>`;
   const at=document.getElementById("cx-at");if(at)at.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+". A página atualiza sozinha a cada minuto.";
@@ -966,5 +993,41 @@ document.addEventListener("click",e=>{
   go("conta");
  }catch(e){S.contaModo="entrar";S.contaMsg="Este link não vale mais. Entre com sua senha.";go("conta")}
 })();
+</script>
+<script>
+/* ===== avaliação depois do pedido concluído ===== */
+const NOTAS=["","Ruim","Regular","Bom","Muito bom","Excelente"];
+function estrelas(n){return `<span class="av-mini" aria-label="${n} de 5">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`}
+function avaliacaoHTML(o){
+ const a=avaliacoes[o.order_number];
+ if(a)return `<div class="av-feita"><b>Sua avaliação</b><div><span>Entrega${o.fulfillment==="delivery"?"":" e retirada"}</span>${estrelas(a.nota_entrega)}</div><div><span>Compra pelo site</span>${estrelas(a.nota_site)}</div>${a.comentario?`<p>“${esc(a.comentario)}”</p>`:""}</div>`;
+ return `<div class="av-cta"><div><b>Como foi sua experiência?</b><span>Sua opinião ajuda a loja a melhorar.</span></div><button class="btn" data-act="avaliar" data-v="${esc(o.order_number)}" data-f="${esc(o.fulfillment)}">Avaliar pedido</button></div>`;
+}
+function grupoEstrelas(nome,titulo,ajuda){
+ return `<fieldset class="av-g"><legend>${titulo}</legend><p>${ajuda}</p><div class="av-est">${[5,4,3,2,1].map(n=>`<input type="radio" name="${nome}" id="${nome}${n}" value="${n}" required><label for="${nome}${n}" title="${NOTAS[n]}"><span class="sr">${n} estrela${n>1?"s":""}, ${NOTAS[n]}</span>★</label>`).join("")}</div><output class="av-txt" id="${nome}-txt">Toque nas estrelas</output></fieldset>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest('[data-act="avaliar"]');if(!b)return;
+ const ret=b.dataset.f!=="delivery";
+ modal(`<form id="f-avaliar" class="av" data-n="${esc(b.dataset.v)}"><h2>Avaliar pedido</h2><p class="meta" style="margin-top:-4px">Pedido ${esc(b.dataset.v)}</p>
+ ${grupoEstrelas("ent",ret?"Retirada na loja":"Entrega",ret?"Atendimento, separação das peças e a retirada.":"Prazo, cuidado com o pacote e o atendimento.")}
+ ${grupoEstrelas("site","Compra pelo site","Facilidade para encontrar as peças, escolher o tamanho e finalizar.")}
+ <label class="av-com">Quer contar mais alguma coisa? <small>(opcional)</small><textarea class="t" name="com" maxlength="500" placeholder="O que você mais gostou ou o que podemos melhorar"></textarea></label>
+ <button class="btn">Enviar avaliação</button><button type="button" class="btn sec" data-act="closelb">Agora não</button><p class="err" id="av-err" role="alert"></p></form>`);
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.closest&&t.closest(".av-est")){const o=document.getElementById(t.name+"-txt");if(o)o.textContent=NOTAS[+t.value]}});
+document.addEventListener("submit",async e=>{
+ const f=e.target;if(f.id!=="f-avaliar")return;e.preventDefault();
+ const d=new FormData(f),err=document.getElementById("av-err"),btn=f.querySelector("button.btn");
+ if(!d.get("ent")||!d.get("site")){err.textContent="Escolha as estrelas nas duas perguntas.";return}
+ btn.disabled=true;btn.textContent="Enviando…";err.textContent="";
+ try{
+  const tk=await tokenValido();if(!tk)throw Error("login");
+  const r=await fetch(SB+"/rest/v1/rpc/loja_avaliar",{method:"POST",headers:{apikey:SBKEY,Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({numero:f.dataset.n,entrega:+d.get("ent"),site:+d.get("site"),comentario:(d.get("com")||"").trim()||null})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.message||r.status)}
+  over.innerHTML=`<div class="modal"><div class="av-ok" role="status"><div class="av-ok-i" aria-hidden="true">✓</div><h2>Obrigada pela avaliação!</h2><p>Sua opinião ajuda a Loja São Sebastião a melhorar a cada pedido.</p><button class="btn" data-act="closelb">Fechar</button></div></div>`;
+  carregarPedidos();
+ }catch(x){btn.disabled=false;btn.textContent="Enviar avaliação";const m=String(x.message||"");err.textContent=/ja avaliado/.test(m)?"Este pedido já foi avaliado.":/login/.test(m)?"Sua sessão terminou. Entre de novo para avaliar.":"Não foi possível enviar agora. Tente de novo em instantes."}
+});
 </script>
 </body></html>
