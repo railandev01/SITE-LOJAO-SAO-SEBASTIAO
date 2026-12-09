@@ -299,12 +299,12 @@ function render(){
   const p=byId(S.pid),sz=S.size[p.id];
   const extra=[p.medidas&&`<div class="meta"><b>Medidas:</b> ${p.medidas}</div>`,p.composicao&&`<div class="meta"><b>Composição:</b> ${p.composicao}</div>`,
    Object.keys(p.estoque||{}).length&&`<div class="meta"><b>Estoque:</b> ${Object.entries(p.estoque).map(([k,q])=>k+": "+q).join(" · ")}</div>`].filter(Boolean).join("");
-  app.innerHTML=`<button class="back" data-act="home">← Voltar à coleção</button><div class="prod"><div><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div>${p.noCorpo ? '<button class="btn sec" data-act="body">Ver no corpo</button>' : ''}</div>
+  app.innerHTML=`<button class="back" data-act="home">← Voltar à coleção</button><div class="prod"><div><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div></div>
   <div><h1>${p.nome}</h1><div class="price">${pp(p.preco)}</div>${p.nota?`<div class="meta" style="margin-top:-6px">${p.nota}</div>`:""}<p class="desc">${p.descricao}</p>
   <div class="meta"><b>Cor:</b> ${p.cor} (selecionada)</div>${extra}
   <div class="lab">Tamanho <button class="lk" data-act="guide">Qual é o meu tamanho?</button> <span class="hint" id="hint">${S.hint?"Escolha seu tamanho":""}</span></div>
   <div class="sizes" id="sizes">${p.tamanhos.map(t=>`<button class="sz ${sz===t?"on":""}" data-act="size" data-v="${t}">${t}</button>`).join("")}</div>
-  <button class="btn" data-act="add">Adicionar ao carrinho</button><button class="btn sec" data-act="reserve">Reservar para provar na loja</button><div class="acts"><button class="btn sec" data-act="share">Compartilhar peça</button><button class="btn sec" data-act="wa">Falar com a loja</button></div></div></div>`;
+  <button class="btn" data-act="add">Adicionar ao carrinho</button><button class="btn sec" data-act="reserve">Reservar para provar na loja</button></div></div>`;
  }else if(v==="bag"){
   if(!S.bag.length){app.innerHTML=`<h1>Seu carrinho</h1><p>Seu carrinho está vazio.</p><button class="btn dark" style="max-width:280px" data-act="home">Voltar à coleção</button>`}
   else app.innerHTML=`<h1>Seu carrinho</h1><div class="two"><div>${S.bag.map((l,k)=>{const p=byId(l.id);return `<div class="line"><img src="${p.fotos[0].src}" alt="${p.nome}"><div><b>${p.nome}</b><div class="meta" style="margin:2px 0">Tamanho ${l.size}</div>${pp(p.preco)}
