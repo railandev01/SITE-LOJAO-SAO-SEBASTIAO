@@ -967,7 +967,7 @@ document.addEventListener("submit",async e=>{
    const x=await authApi("/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:d.email.trim(),password:d.senha,data:{nome:d.nome.trim(),telefone:tel}});
    if(x.access_token){guardarSessao(x);S.contaMsg="";depoisDoLogin()}
    else if(x.user&&Array.isArray(x.user.identities)&&!x.user.identities.length){ocupado(f,false);erroForm("Já existe uma conta com este e-mail. Entre com sua senha.")}
-   else{S.contaModo="entrar";S.contaMsg="Conta criada. Enviamos um link de confirmação para "+d.email.trim()+". Abra o link e depois entre com sua senha.";render()}
+   else{try{const y=await authApi("/auth/v1/token?grant_type=password",{email:d.email.trim(),password:d.senha});guardarSessao(y);S.contaMsg="";depoisDoLogin()}catch(z){S.contaModo="entrar";S.contaMsg="Conta criada! Agora entre com seu e-mail e senha.";render()}}
   }
   if(f.id==="f-esqueci"){ocupado(f,true,"Enviando…");await authApi("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:d.email.trim()});S.contaModo="entrar";S.contaMsg="Se existir uma conta com esse e-mail, você vai receber um link para criar uma senha nova.";render()}
   if(f.id==="f-senha"){ocupado(f,true,"Salvando…");const tk=await tokenValido();if(!tk)throw Error("sessão");await authApi("/auth/v1/user",{password:d.senha},"PUT",tk);S.contaModo="";S.contaMsg="Senha alterada.";render()}
