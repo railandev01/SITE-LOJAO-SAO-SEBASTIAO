@@ -587,12 +587,16 @@ footer{padding:0!important;text-align:left;background:var(--vinho)}
 .rd-base{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 24px 90px;border-top:1px solid #ffffff2e;font-size:12.5px;opacity:.85}
 @media(max-width:860px){.rd{grid-template-columns:1fr 1fr;gap:28px 20px;padding:40px 20px 28px}.rd-marca,.rd-loja{grid-column:1/-1}.rd-base{padding:16px 20px 96px;flex-direction:column}}
 
-/* faixa de vantagens em carrossel */
-.beneficios{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
-.beneficios::-webkit-scrollbar{display:none}
-.beneficios>*{flex:0 0 100%!important;min-width:0;scroll-snap-align:center;justify-content:center!important;border-right:0!important;padding:11px 16px!important;text-align:left}
-.beneficios>* span{max-width:none}
-@media(prefers-reduced-motion:reduce){.beneficios{scroll-behavior:auto}}
+/* faixa de vantagens em carrossel contínuo */
+.beneficios{display:block!important;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.bn-track{display:flex;width:max-content;animation:bn 38s linear infinite;will-change:transform}
+.beneficios:hover .bn-track{animation-play-state:paused}
+@keyframes bn{to{transform:translateX(-50%)}}
+.bn-track>*{flex:none!important;display:inline-flex!important;align-items:center;gap:8px;padding:9px 26px!important;border:0!important;background:none;font:400 13px/1.2 Inter,sans-serif!important;color:var(--mut);white-space:nowrap;position:relative}
+.bn-track>*::after{content:"";position:absolute;right:0;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--red);opacity:.45}
+.bn-track svg{width:17px;height:17px;color:var(--red)}
+.bn-track b{display:inline!important;font-size:13px!important;font-weight:600;color:var(--ink);margin-right:4px}
+@media(prefers-reduced-motion:reduce){.beneficios{overflow-x:auto}.bn-track{animation:none}}
 </style>
 <script>
 (function(){
@@ -654,16 +658,11 @@ enhance();
 <script>
 (function(){
  var b=document.querySelector(".beneficios");if(!b)return;
- var n=b.children.length,i=0,t,parado=false;
- var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function ir(k){i=(k+n)%n;b.scrollTo({left:b.clientWidth*i})}
- function play(){clearInterval(t);if(!reduz)t=setInterval(function(){if(!parado&&!document.hidden)ir(i+1)},3500)}
- b.addEventListener("scroll",function(){i=Math.round(b.scrollLeft/b.clientWidth)},{passive:true});
- ["mouseenter","focusin","touchstart"].forEach(function(e){b.addEventListener(e,function(){parado=true},{passive:true})});
- ["mouseleave","focusout","touchend"].forEach(function(e){b.addEventListener(e,function(){parado=false;play()},{passive:true})});
- addEventListener("resize",function(){ir(i)});
- b.setAttribute("aria-roledescription","carrossel");
- play();
+ var t=document.createElement("div");t.className="bn-track";
+ while(b.firstChild)t.appendChild(b.firstChild);
+ var c=t.innerHTML;t.innerHTML=c+c+c+c;
+ [].slice.call(t.children).forEach(function(el,k){if(k>=t.children.length/4){el.setAttribute("aria-hidden","true");el.tabIndex=-1}});
+ b.appendChild(t);
 })();
 </script>
 </body></html>
