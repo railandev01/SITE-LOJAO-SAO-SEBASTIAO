@@ -5,7 +5,6 @@
 <meta name="claude:search" content="Loja virtual de roupas com seções feminina, masculina, infantil e academia. A pessoa navega por categorias e novidades, escolhe tamanho, favorita peças e faz o pedido para retirar na loja ou receber em casa. Visual em vermelho e branco, com fotos das peças e preços em etiquetas.">
 <meta name="description" content="Moda feminina, masculina e academia da Loja São Sebastião, em Dias d’Ávila – BA. 10% off em toda a loja, retirada grátis e entrega em Camaçari, Mata de São João e Dias d’Ávila.">
 <meta name="theme-color" content="#d61b26">
-<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -1031,50 +1030,4 @@ document.addEventListener("submit",async e=>{
  }catch(x){btn.disabled=false;btn.textContent="Enviar avaliação";const m=String(x.message||"");err.textContent=/ja avaliado/.test(m)?"Este pedido já foi avaliado.":/login/.test(m)?"Sua sessão terminou. Entre de novo para avaliar.":"Não foi possível enviar agora. Tente de novo em instantes."}
 });
 </script>
-<style id="modo-escuro">
-/* ===== modo escuro ===== */
-:root{color-scheme:dark;--bg:#121011;--card:#1c1719;--ink:#f2e9e9;--mut:#b3a3a5;--line:#3a2b2e;--fr:#241d1f;--red:#e3303b;--vinho:#7d0f1a}
-html,body{background:var(--bg)!important;color:var(--ink)}
-h1,.look-heading h1,.rail-h h2,.cx-ped-h h2,.look h2{color:#ff8189!important}
-.prod h1,.card .nm,.rc span,.desc,.lab,.cx-f label,.tmed tbody th,.cx-pf b,.av-g legend{color:var(--ink)!important}
-.pp b,.price,.card .pr,.hint,.err,.lk,.li b,.addbar b{color:#ff6d76}
-.beneficios{background:#181314!important;border-color:var(--line)}
-.bn-track b{color:var(--ink)}
-.panel,.cx-ped,.cx-perfil,.opt,.ed{background:var(--card)!important;border-color:var(--line)}
-.t,select.t,textarea.t{background:#151112!important;color:var(--ink);border-color:var(--line)}
-.t::placeholder{color:#8a7a7c}
-.btn.sec{background:transparent!important;color:#ff8189!important;border-color:#ff8189!important}
-.chip{color:var(--ink);border-color:var(--line)}
-.sz{color:var(--ink);border-color:#4a383b}
-.qty button{color:#ff8189;border-color:#ff8189}
-.modal>div,.sheet,.addbar{background:var(--card)!important;color:var(--ink)}
-.addbar{box-shadow:0 -8px 24px rgba(0,0,0,.5)}
-#drawer{background:#181314!important;color:var(--ink)}
-#drawer #catalog-search{background:#121011!important;border-color:var(--line)}
-#drawer #catalog-search input{color:var(--ink)}
-#drawer .dz-sub button,#drawer .dz-lista>*{color:var(--ink)}
-#drawer .dz-sub button:first-child{color:#ff8189}
-#drawer .dz-end{background:var(--fr)}
-.demo{background:#2a1a1c!important;border-color:#5a2a2f!important;color:var(--ink)}
-.demo.ok,.av-feita{background:#132a1c!important;border-color:#2c5a3c!important;color:#bfe8cc!important}
-.av-feita p{color:#a6d8b6}.av-ok h2{color:#8fdca8!important}.av-ok-i{background:#132a1c;color:#8fdca8}
-.av-cta{background:#261a1c}
-.av-est label{color:#4a3d3f}.av-mini i{color:#4a3d3f}
-.tmed tr.on{background:#2e1c1f}
-.cx-abas{background:var(--fr)}.cx-abas button[aria-selected="true"]{background:#2e2326;color:#ff8189;box-shadow:none}
-.cx-st{background:#3a1c20}.cx-st.s-completed{background:#132a1c;color:#8fdca8!important}.cx-st.s-cancelled{background:#2a2a2a;color:#bbb!important}
-.cx-st.s-ready,.cx-st.s-shipped{background:#33270f;color:#f0c36a!important}
-.cx-etapas li::before{background:#3a2b2e}.cx-etapas li.agora{color:#ff8189}.cx-cancel{color:var(--mut)}
-.ultimas{color:#f0b04a}
-.fav{background:rgba(28,23,25,.88)!important;color:#8a7a7c}.fav.on{background:var(--red)!important;color:#fff}
-.arr{background:rgba(28,23,25,.9);border-color:var(--line);color:var(--ink)}
-.hb-d button::before{background:#4a3a3d}
-.look-category{background:#2a1d20!important;color:var(--ink)!important}
-.look-category:first-child{background:#75242d!important;color:#fff!important}
-.look-category::before{background:linear-gradient(90deg,#2a1d20 0%,#2a1d20 36%,rgba(42,29,32,.82) 45%,rgba(42,29,32,0) 76%)}
-.look-category:first-child::before{background:linear-gradient(90deg,#75242d 0%,#75242d 36%,rgba(117,36,45,.82) 45%,rgba(117,36,45,0) 76%)}
-.carr .cb{background:rgba(28,23,25,.94);color:var(--ink)}
-footer{background:#0c0a0b!important;border-top:3px solid var(--red)}
-:focus-visible{outline-color:#ff8189}
-</style>
 </body></html>
