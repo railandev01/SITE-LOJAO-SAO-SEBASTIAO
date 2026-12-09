@@ -293,7 +293,8 @@ function render(){
   const rail = !S.browse && !favorites && S.filter==="Todos" && S.occ==="Todas" && novos.length>1
     ? `<section class="rail" aria-labelledby="rail-h"><div class="rail-h"><h2 id="rail-h">Novidades</h2>${novGroup?`<button class="lk" data-act="browse" data-group="Novidades" data-v="${novGroup}">Ver todas</button>`:""}</div><div class="rail-t">${novos.slice(0,8).map(p=>`<button class="rc" data-act="open" data-v="${p.id}"><img loading="lazy" alt="" src="${esc(p.fotos[0].src)}"><span>${esc(p.nome)}</span>${pp(p.preco)}</button>`).join("")}</div></section>`
     : "";
-  app.innerHTML=`${categoryTiles}${rail}<div class="look-heading"><h1>${S.browse ? esc(S.browse.group+" · "+S.browse.sub) : S.filter === "Todos" ? ({feminina:"Moda feminina",masculina:"Moda masculina",infantil:"Moda infantil",academia:"Academia"}[S.section]||"Coleção") : esc(S.filter)}</h1></div><div class="look-controls" ${S.browse || !sectionProducts.length || favorites ? 'style="display:none"' : ""}><div class="chips">${["Todos",...categories].map(f=>`<button class="chip ${S.filter===f?"on":""}" data-act="filter" data-v="${f}">${f==="Favoritos"?"♥ Favoritos":f}</button>`).join("")}</div>
+  const hbOn = !S.browse && !favorites && S.filter==="Todos" && S.occ==="Todas";
+  app.innerHTML=`${hbOn?heroBanners():categoryTiles}${rail}<div class="look-heading"><h1>${S.browse ? esc(S.browse.group+" · "+S.browse.sub) : S.filter === "Todos" ? ({feminina:"Moda feminina",masculina:"Moda masculina",infantil:"Moda infantil",academia:"Academia"}[S.section]||"Coleção") : esc(S.filter)}</h1></div><div class="look-controls" ${S.browse || !sectionProducts.length || favorites ? 'style="display:none"' : ""}><div class="chips">${["Todos",...categories].map(f=>`<button class="chip ${S.filter===f?"on":""}" data-act="filter" data-v="${f}">${f==="Favoritos"?"♥ Favoritos":f}</button>`).join("")}</div>
   <div class="chips sm">${["Todas",...occasions].map(o=>`<button class="chip ${S.occ===o?"on":""}" data-act="occ" data-v="${o}">${o}</button>`).join("")}</div></div>${list.length?"":"<p>Nenhuma peça por aqui ainda.</p>"}<div class="grid">${list.map(p=>`<div class="card"><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div><div class="nm" data-act="open" data-v="${p.id}">${p.nome}</div><div class="pr">${pp(p.preco)}</div></div>`).join("")}</div>`;
  }else if(v==="product"){
   const p=byId(S.pid),sz=S.size[p.id];
@@ -334,6 +335,37 @@ function render(){
  }
  mount();
  setupCategoryCarousel();
+ setupHB();
+}
+const BANNERS=[
+ {cor:"#d61a26",t:"10% de desconto em todas as peças",x:"O desconto já está no preço de toda a loja. É só escolher o tamanho e garantir a sua.",cta:"Ver novidades",act:{group:"Novidades",v:"Feminino"},ids:["vestido-cetim-lacos","conjunto-croche-franjas","camisa-botao-azul-marinho"]},
+ {cor:"#7d0f1a",t:"Vestidos que chamam atenção na festa",x:"Paetê com franjas, decote drapeado e saia rodada para brilhar a noite inteira.",cta:"Ver vestidos",act:{sec:"feminina",f:"Vestidos"},ids:["vestido-paete-franjas","vestido-amarelo-drapeado","vestido-vermelho"]},
+ {cor:"#2a1a1c",t:"Conjuntos que já saem prontos",x:"Duas peças feitas uma para a outra: crochê com franjas para o sol, cropped e pantalona para qualquer ocasião.",cta:"Ver conjuntos",act:{sec:"feminina",f:"Conjuntos"},ids:["conjunto-croche-franjas","conjunto-branco"]},
+ {cor:"#7d0f1a",t:"Camisas e shorts leves para o calor",x:"Linho, trama vazada e tecido texturizado: caimento fresco do trabalho ao fim de semana.",cta:"Ver moda masculina",act:{sec:"masculina"},ids:["camisa-linho-off-white","short-linho-off-white","camisa-masculina-trama-vazada"]},
+ {cor:"#d61a26",t:"Treino com conforto e estilo",x:"Conjunto de top e short e macaquinho de alças para acompanhar cada movimento.",cta:"Ver academia",act:{sec:"academia"},ids:["conjunto-fitness-roxo","macaquinho-marinho"]},
+];
+let hbTimer=null;
+function heroBanners(){
+ const sl=BANNERS.map((b,k)=>{
+  const ps=b.ids.map(byId).filter(Boolean);if(!ps.length)return "";
+  const min=Math.min(...ps.map(q=>pix(q.preco)));
+  const at=Object.entries(b.act).map(([kk,vv])=>`data-${kk==="v"?"v":kk}="${vv}"`).join(" ");
+  return `<div class="hs" style="--c:${b.cor}" role="group" aria-roledescription="banner" aria-label="${k+1} de ${BANNERS.length}"><div class="hs-txt"><h2>${b.t}</h2><p>${b.x}</p><div class="hs-pr">A partir de <b>${money(min)}</b></div><button class="hs-cta" data-act="banner" ${at}>${b.cta}</button></div><div class="hs-img" data-n="${ps.length}">${ps.map(q=>`<button data-act="open" data-v="${q.id}" aria-label="${esc(q.nome)}"><img src="${esc(q.fotos[0].src)}" alt="" ${k?'loading="lazy"':""}></button>`).join("")}</div></div>`}).join("");
+ return `<section class="hb" aria-label="Destaques da loja"><div class="hb-t">${sl}</div><button class="hb-a p" aria-label="Banner anterior">‹</button><button class="hb-a n" aria-label="Próximo banner">›</button><div class="hb-d">${BANNERS.map((_,k)=>`<button aria-label="Ir para o banner ${k+1}"></button>`).join("")}</div></section>`;
+}
+function setupHB(){
+ clearInterval(hbTimer);const hb=app.querySelector(".hb");if(!hb)return;
+ const t=hb.querySelector(".hb-t"),ds=[...hb.querySelectorAll(".hb-d button")],n=t.children.length;let i=0,stop=false;
+ const go2=k=>{i=(k+n)%n;t.scrollTo({left:t.clientWidth*i,behavior:"smooth"})};
+ const mark=()=>ds.forEach((d,k)=>d.setAttribute("aria-current",k===i?"true":"false"));
+ t.addEventListener("scroll",()=>{i=Math.round(t.scrollLeft/t.clientWidth);mark()},{passive:true});
+ hb.querySelector(".hb-a.p").onclick=()=>{stop=true;go2(i-1)};hb.querySelector(".hb-a.n").onclick=()=>{stop=true;go2(i+1)};
+ ds.forEach((d,k)=>d.onclick=()=>{stop=true;go2(k)});
+ hb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){stop=true;go2(i-1)}if(e.key==="ArrowRight"){stop=true;go2(i+1)}});
+ ["mouseenter","touchstart","focusin"].forEach(ev=>hb.addEventListener(ev,()=>stop=true,{passive:true}));
+ hb.addEventListener("mouseleave",()=>stop=false);
+ mark();
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)hbTimer=setInterval(()=>{if(!stop&&!document.hidden&&document.body.contains(t))go2(i+1)},6000);
 }
 function lightbox(src,alt){over.innerHTML=`<div class="lb"><button class="x" data-act="closelb">Fechar</button><div class="lbs"><img src="${src}" alt="${alt}" data-act="zoom"></div></div>`}
 function sheet(msg){over.innerHTML=`<div class="sheet"><p style="margin:0 0 4px"><b>Adicionado ao carrinho</b></p><p style="margin:0 0 6px">${msg}</p><div class="row"><button class="btn sec" data-act="closesheet">Continuar comprando</button><button class="btn" data-act="bagfromsheet">Ver carrinho</button></div></div>`}
@@ -344,6 +376,7 @@ document.addEventListener("click",e=>{
  if(drawer.open)drawer.close();
  if(a==="close-drawer")return;
  if(a==="browse"){S.browse={group:b.dataset.group,sub:v};S.filter="Todos";S.occ="Todas";go("shop");return}
+ if(a==="banner"){over.innerHTML="";S.browse=b.dataset.group?{group:b.dataset.group,sub:v}:null;if(b.dataset.sec)S.section=b.dataset.sec;S.filter=b.dataset.f||"Todos";S.occ="Todas";go("shop");const h=app.querySelector(".look-heading");if(h)h.scrollIntoView();return}
  if(a==="inicio"){over.innerHTML="";S.browse=null;S.section="feminina";S.filter="Todos";S.occ="Todas";go("shop");window.scrollTo(0,0);return}
  if(["home","section","favs"].includes(a))S.browse=null;
  if(a==="section"){over.innerHTML="";S.section=v;S.filter="Todos";S.occ="Todas";go("shop")}
@@ -588,6 +621,34 @@ footer{padding:0!important;text-align:left;background:var(--vinho)}
 .rd-base{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 24px 90px;border-top:1px solid #ffffff2e;font-size:12.5px;opacity:.85}
 @media(max-width:860px){.rd{grid-template-columns:1fr 1fr;gap:28px 20px;padding:40px 20px 28px}.rd-marca,.rd-loja{grid-column:1/-1}.rd-base{padding:16px 20px 96px;flex-direction:column}}
 
+
+/* banners da página inicial */
+.hb{position:relative;margin:0 0 clamp(28px,4vw,48px)}
+.hb-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.hb-t::-webkit-scrollbar{display:none}
+.hs{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);height:clamp(320px,34vw,440px);background:var(--c);color:#fff;overflow:hidden}
+.hs-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,56px)}
+.hs-txt h2{font:700 clamp(28px,3.6vw,48px)/1.03 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.hs-txt p{margin:0 0 18px;font-size:clamp(14.5px,1.3vw,16.5px);line-height:1.5;opacity:.92;max-width:42ch}
+.hs-pr{font-size:14px;margin-bottom:20px;opacity:.95}.hs-pr b{font-size:20px;margin-left:4px}
+.hs-cta{align-self:flex-start;background:#fff;color:var(--c);border:0;border-radius:999px;padding:14px 26px;font:700 15px/1 Inter,sans-serif;cursor:pointer;min-height:44px}
+.hs-cta:hover{background:#fff4f4}
+.hs-img{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#ece8e3}
+.hs-img button{background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.hs-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;transition:transform .5s}
+.hs-img button:hover img{transform:scale(1.03)}
+.hb-a{position:absolute;bottom:56px;width:44px;height:44px;border-radius:50%;border:0;background:#fffffff0;color:var(--ink);font-size:26px;line-height:1;box-shadow:0 4px 14px #0003;cursor:pointer;display:grid;place-items:center;padding-bottom:3px}
+.hb-a.p{right:68px}.hb-a.n{right:16px}
+.hb-d{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.hb-d button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.hb-d button::before{content:"";width:8px;height:8px;border-radius:4px;background:#d8c9c9;transition:width .25s,background .25s}
+.hb-d button[aria-current="true"]::before{width:24px;background:var(--red)}
+@media(max-width:700px){
+.hb{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.hb-t{border-radius:0}
+.hs{grid-template-columns:1fr;grid-template-rows:250px auto;height:auto}
+.hs-img{grid-row:1}.hs-txt{grid-row:2;padding:22px 20px 26px}
+.hs-txt h2{font-size:28px}.hb-a{display:none}}
+@media(prefers-reduced-motion:reduce){.hs-img img{transition:none}}
 /* faixa de vantagens em carrossel contínuo */
 .beneficios{display:block!important;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
 .bn-track{display:flex;width:max-content;animation:bn 38s linear infinite;will-change:transform}
