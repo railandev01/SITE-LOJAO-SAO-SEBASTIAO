@@ -181,7 +181,7 @@ const FRETE_CASA=15;
 /* ================================================================================ */
 const $=s=>document.querySelector(s),app=$("#app"),over=$("#over");
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const PIX_OFF=0.10,pix=v=>Math.round(v*(1-PIX_OFF)*100)/100,pp=v=>`<span class="pp"><b>${money(pix(v))}</b><s>${money(v)}</s></span>`,descPix=()=>Math.round(sub()*PIX_OFF*100)/100;
+const PIX_OFF=0.10,pix=v=>Math.round(v*(1-PIX_OFF)*100)/100,ppx=(a,b)=>`<span class="pp"><b>${money(b)}</b><s>${money(a)}</s></span>`,pp=v=>ppx(v,pix(v)),descPix=()=>Math.round(S.bag.reduce((t,l)=>{const q=byId(l.id);return t+(q?(q.preco-pix(q.preco))*l.qty:0)},0)*100)/100;
 const byId=id=>PRODUCTS.find(p=>p.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const favBtn=id=>`<button class="fav ${S.fav.includes(id)?"on":""}" data-act="fav" data-v="${id}" aria-label="Favoritar">♥</button>`;
@@ -307,8 +307,8 @@ function render(){
   <button class="btn" data-act="add">Adicionar ao carrinho</button><button class="btn sec" data-act="reserve">Reservar para provar na loja</button><div class="acts"><button class="btn sec" data-act="share">Compartilhar peça</button><button class="btn sec" data-act="wa">Falar com a loja</button></div></div></div>`;
  }else if(v==="bag"){
   if(!S.bag.length){app.innerHTML=`<h1>Seu carrinho</h1><p>Seu carrinho está vazio.</p><button class="btn dark" style="max-width:280px" data-act="home">Voltar à coleção</button>`}
-  else app.innerHTML=`<h1>Seu carrinho</h1><div class="two"><div>${S.bag.map((l,k)=>{const p=byId(l.id);return `<div class="line"><img src="${p.fotos[0].src}" alt="${p.nome}"><div><b>${p.nome}</b><div class="meta" style="margin:2px 0">Tamanho ${l.size} · ${money(p.preco)} un.</div>
-   <div class="qty"><button data-act="minus" data-v="${k}" aria-label="Diminuir">−</button><b>${l.qty}</b><button data-act="plus" data-v="${k}" aria-label="Aumentar">+</button><span style="margin-left:10px">Subtotal ${money(l.qty*p.preco)}</span><button class="rm" data-act="rm" data-v="${k}">Remover</button></div></div></div>`}).join("")}</div>
+  else app.innerHTML=`<h1>Seu carrinho</h1><div class="two"><div>${S.bag.map((l,k)=>{const p=byId(l.id);return `<div class="line"><img src="${p.fotos[0].src}" alt="${p.nome}"><div><b>${p.nome}</b><div class="meta" style="margin:2px 0">Tamanho ${l.size}</div>${pp(p.preco)}
+   <div class="qty"><button data-act="minus" data-v="${k}" aria-label="Diminuir">−</button><b>${l.qty}</b><button data-act="plus" data-v="${k}" aria-label="Aumentar">+</button><span style="margin-left:10px" class="lsub">Subtotal ${ppx(l.qty*p.preco,l.qty*pix(p.preco))}</span><button class="rm" data-act="rm" data-v="${k}">Remover</button></div></div></div>`}).join("")}</div>
    <div class="panel"><div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>Desconto (10%)</span><span>−${money(descPix())}</span></div><div class="tot big"><span>Total das peças</span><span>${money(sub()-descPix())}</span></div><p class="meta">Frete calculado na finalização.</p><button class="btn" data-act="checkout">Finalizar compra</button><button class="btn sec" data-act="home">Continuar comprando</button></div></div>`;
  }else if(v==="checkout"){
   const casa=S.ship==="casa",a=S.addr;
@@ -322,13 +322,13 @@ function render(){
   <label class="opt ${S.pay==="pix"?"on":""}"><input type="radio" name="pay" data-act="pay" data-v="pix" ${S.pay==="pix"?"checked":""}>Pix</label>
   <label class="opt ${S.pay==="cartao"?"on":""}"><input type="radio" name="pay" data-act="pay" data-v="cartao" ${S.pay==="cartao"?"checked":""}>Cartão <small>(sem digitar número)</small></label>
   <div class="lab">Presente</div><label class="opt ${S.gift?"on":""}"><input type="checkbox" data-act="gift" ${S.gift?"checked":""}>Embalar para presente <small>(sem cobrança)</small></label>${S.gift?`<textarea class="t" data-f2="giftMsg" placeholder="Mensagem do cartão (opcional)">${esc(S.giftMsg)}</textarea>`:""}</div>
-  <div class="panel"><b class="serif" style="font-size:20px">Revisão</b>${S.bag.map(l=>{const p=byId(l.id);return `<div class="tot"><span>${l.qty}× ${p.nome} (${l.size})</span><span>${money(l.qty*p.preco)}</span></div>`}).join("")}
+  <div class="panel"><b class="serif" style="font-size:20px">Revisão</b>${S.bag.map(l=>{const p=byId(l.id);return `<div class="tot"><span>${l.qty}× ${p.nome} (${l.size})</span><span>${ppx(l.qty*p.preco,l.qty*pix(p.preco))}</span></div>`}).join("")}
   <div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>${casa?"Frete":"Retirada na loja"}</span><span>${money(frete())}</span></div>${S.gift?`<div class="tot"><span>Embalagem para presente</span><span>${money(0)}</span></div>`:""}${descPix()?`<div class="tot"><span>Desconto (10%)</span><span>−${money(descPix())}</span></div>`:""}<div class="tot big"><span>Total</span><span>${money(sub()+frete()-descPix())}</span></div>
   <button class="btn" data-act="finish">Concluir pedido</button><div class="err">${S.err}</div></div></div>`;
  }else if(v==="done"){
   const o=S.order;
   app.innerHTML=`<h1>Pedido registrado</h1><div class="demo">Recebemos seu pedido. Nenhuma cobrança foi feita; a loja vai confirmar a disponibilidade e combinar a retirada ou a entrega com você.</div><div class="panel" style="max-width:560px"><p>Número do pedido: <b>${o.num}</b></p>
-  ${o.lines.map(l=>`<div class="tot"><span>${l.qty}× ${l.nome} (${l.size})</span><span>${money(l.qty*l.preco)}</span></div>`).join("")}
+  ${o.lines.map(l=>`<div class="tot"><span>${l.qty}× ${l.nome} (${l.size})</span><span>${ppx(l.qty*l.preco,l.qty*pix(l.preco))}</span></div>`).join("")}
   <div class="tot"><span>Subtotal</span><span>${money(o.sub)}</span></div><div class="tot"><span>${o.ship==="casa"?"Frete":"Retirada na loja em Dias d’Ávila"}</span><span>${money(o.frete)}</span></div>${o.desc?`<div class="tot"><span>Desconto (10%)</span><span>−${money(o.desc)}</span></div>`:""}<div class="tot big"><span>Total</span><span>${money(o.sub+o.frete-(o.desc||0))}</span></div>
   <p class="meta">Forma de pagamento preferida: ${o.pay==="pix"?"Pix":"Cartão"}</p>${o.gift?`<p class="meta">Embalagem para presente${o.giftMsg?`: “${esc(o.giftMsg)}”`:""}</p>`:""}<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent("Olá! Fiz o pedido "+o.num+" no site: "+o.lines.map(l=>l.qty+"x "+l.nome+" ("+l.size+")").join(", ")+". Total "+money(o.sub+o.frete-(o.desc||0))+".")}">Avisar a loja pelo WhatsApp</a><button class="btn dark" data-act="home">Voltar à coleção</button></div>`;
  }
@@ -355,7 +355,7 @@ document.addEventListener("click",e=>{
  else if(a==="gift"){S.gift=!S.gift;render()}
 
  else if(a==="reset"){try{localStorage.removeItem("lss_edit")}catch(x){}location.reload()}
- else if(a==="share"){const url=location.href.split("#")[0],txt=`Olha essa peça da Loja São Sebastião: ${p.nome} – ${money(p.preco)}`;
+ else if(a==="share"){const url=location.href.split("#")[0],txt=`Olha essa peça da Loja São Sebastião: ${p.nome} – ${money(pix(p.preco))} (de ${money(p.preco)})`;
   if(navigator.share){navigator.share({title:p.nome,text:txt,url}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank")}
  else if(a==="wa"){const q=S.view==="product"?p:null,txt=q?`Olá! Tenho interesse em: ${q.nome}${S.size[q.id]?" (tam. "+S.size[q.id]+")":""}.`:"Olá! Vim pelo site da Loja São Sebastião.";
   if(WHATSAPP_LOJA)window.open("https://wa.me/"+WHATSAPP_LOJA+"?text="+encodeURIComponent(txt),"_blank");
@@ -518,7 +518,7 @@ header :focus-visible,footer :focus-visible{outline-color:#fff}
 header .sections{flex-wrap:wrap}
 .pp{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
 .pp s{color:var(--mut);font-size:.82em;font-weight:400}.pp b{color:var(--red);font-weight:700}.pp small{color:var(--mut);font-size:.8em;font-weight:400}
-.li .pp{font-size:13px;margin-top:4px}.addbar b{line-height:1.1}.price .pp{align-items:flex-start;gap:2px}.price .pp s{font-size:.62em}.price .pp small{font-size:.6em}
+.li .pp{font-size:13px;margin-top:4px}.tot .pp{align-items:flex-end}.line .pp{align-items:flex-start;margin-top:4px}.lsub{display:inline-flex;gap:6px;align-items:flex-start}.lsub .pp{font-size:14px}.abp .pp{align-items:flex-start}.abp .pp b{font-size:18px}.abp .pp s{font-size:12px}.addbar b{line-height:1.1}.price .pp{align-items:flex-start;gap:2px}.price .pp s{font-size:.62em}.price .pp small{font-size:.6em}
 .pixnote{margin-top:-14px}.addbar b small{font-size:12px;font-weight:500;color:var(--mut)}
 .car.one .arr,.car.one .cap{display:none}
 .fav{color:#b9a7a8}.fav.on{color:#fff}
@@ -542,7 +542,7 @@ function enhance(){
  document.body.classList.toggle("tem-barra",!!p);
  if(!p){if(bar)bar.remove();return}
  if(bar&&bar.dataset.pid!==p.id){bar.remove();bar=null}
- if(!bar)document.body.insertAdjacentHTML("beforeend",'<div class="addbar" data-pid="'+p.id+'"><b>'+money(pix(p.preco))+'</b><button class="btn" data-act="add">Adicionar ao carrinho</button></div>');
+ if(!bar)document.body.insertAdjacentHTML("beforeend",'<div class="addbar" data-pid="'+p.id+'"><div class="abp">'+pp(p.preco)+'</div><button class="btn" data-act="add">Adicionar ao carrinho</button></div>');
  var box=app.querySelector(".prod");
  if(box&&!box.querySelector(".look")){
   var o=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.sessao||"feminina")===(p.sessao||"feminina")});
