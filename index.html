@@ -181,6 +181,7 @@ const FRETE_CASA=15;
 /* ================================================================================ */
 const $=s=>document.querySelector(s),app=$("#app"),over=$("#over");
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const PIX_OFF=0.10,pix=v=>Math.round(v*(1-PIX_OFF)*100)/100,pp=v=>`<span class="pp"><s>${money(v)}</s><b>${money(pix(v))}</b><small>no Pix</small></span>`,descPix=()=>S.pay==="pix"?Math.round(sub()*PIX_OFF*100)/100:0;
 const byId=id=>PRODUCTS.find(p=>p.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const favBtn=id=>`<button class="fav ${S.fav.includes(id)?"on":""}" data-act="fav" data-v="${id}" aria-label="Favoritar">♥</button>`;
@@ -290,16 +291,16 @@ function render(){
   const novos = sectionProducts.filter(p=>p.novidade);
   const novGroup = {feminina:"Feminino",masculina:"Masculino"}[S.section];
   const rail = !S.browse && !favorites && S.filter==="Todos" && S.occ==="Todas" && novos.length>1
-    ? `<section class="rail" aria-labelledby="rail-h"><div class="rail-h"><h2 id="rail-h">Novidades</h2>${novGroup?`<button class="lk" data-act="browse" data-group="Novidades" data-v="${novGroup}">Ver todas</button>`:""}</div><div class="rail-t">${novos.slice(0,8).map(p=>`<button class="rc" data-act="open" data-v="${p.id}"><img loading="lazy" alt="" src="${esc(p.fotos[0].src)}"><span>${esc(p.nome)}</span><b>${money(p.preco)}</b></button>`).join("")}</div></section>`
+    ? `<section class="rail" aria-labelledby="rail-h"><div class="rail-h"><h2 id="rail-h">Novidades</h2>${novGroup?`<button class="lk" data-act="browse" data-group="Novidades" data-v="${novGroup}">Ver todas</button>`:""}</div><div class="rail-t">${novos.slice(0,8).map(p=>`<button class="rc" data-act="open" data-v="${p.id}"><img loading="lazy" alt="" src="${esc(p.fotos[0].src)}"><span>${esc(p.nome)}</span>${pp(p.preco)}</button>`).join("")}</div></section>`
     : "";
   app.innerHTML=`${categoryTiles}${rail}<div class="look-heading"><h1>${S.browse ? esc(S.browse.group+" · "+S.browse.sub) : S.filter === "Todos" ? ({feminina:"Moda feminina",masculina:"Moda masculina",infantil:"Moda infantil",academia:"Academia"}[S.section]||"Coleção") : esc(S.filter)}</h1></div><div class="look-controls" ${S.browse || !sectionProducts.length || favorites ? 'style="display:none"' : ""}><div class="chips">${["Todos",...categories].map(f=>`<button class="chip ${S.filter===f?"on":""}" data-act="filter" data-v="${f}">${f==="Favoritos"?"♥ Favoritos":f}</button>`).join("")}</div>
-  <div class="chips sm">${["Todas",...occasions].map(o=>`<button class="chip ${S.occ===o?"on":""}" data-act="occ" data-v="${o}">${o}</button>`).join("")}</div></div>${list.length?"":"<p>Nenhuma peça por aqui ainda.</p>"}<div class="grid">${list.map(p=>`<div class="card"><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div><div class="nm" data-act="open" data-v="${p.id}">${p.nome}</div><div class="pr">${money(p.preco)}</div></div>`).join("")}</div>`;
+  <div class="chips sm">${["Todas",...occasions].map(o=>`<button class="chip ${S.occ===o?"on":""}" data-act="occ" data-v="${o}">${o}</button>`).join("")}</div></div>${list.length?"":"<p>Nenhuma peça por aqui ainda.</p>"}<div class="grid">${list.map(p=>`<div class="card"><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div><div class="nm" data-act="open" data-v="${p.id}">${p.nome}</div><div class="pr">${pp(p.preco)}</div></div>`).join("")}</div>`;
  }else if(v==="product"){
   const p=byId(S.pid),sz=S.size[p.id];
   const extra=[p.medidas&&`<div class="meta"><b>Medidas:</b> ${p.medidas}</div>`,p.composicao&&`<div class="meta"><b>Composição:</b> ${p.composicao}</div>`,
    Object.keys(p.estoque||{}).length&&`<div class="meta"><b>Estoque:</b> ${Object.entries(p.estoque).map(([k,q])=>k+": "+q).join(" · ")}</div>`].filter(Boolean).join("");
   app.innerHTML=`<button class="back" data-act="home">← Voltar à coleção</button><div class="prod"><div><div class="cw"><div data-car="${p.id}"></div>${favBtn(p.id)}</div>${p.noCorpo ? '<button class="btn sec" data-act="body">Ver no corpo</button>' : ''}</div>
-  <div><h1>${p.nome}</h1><div class="price">${money(p.preco)}</div>${p.nota?`<div class="meta" style="margin-top:-6px">${p.nota}</div>`:""}<p class="desc">${p.descricao}</p>
+  <div><h1>${p.nome}</h1><div class="price">${pp(p.preco)}</div><div class="meta pixnote">10% de desconto pagando com Pix. Nas outras formas de pagamento, ${money(p.preco)}.</div>${p.nota?`<div class="meta" style="margin-top:-6px">${p.nota}</div>`:""}<p class="desc">${p.descricao}</p>
   <div class="meta"><b>Cor:</b> ${p.cor} (selecionada)</div>${extra}
   <div class="lab">Tamanho <button class="lk" data-act="guide">Qual é o meu tamanho?</button> <span class="hint" id="hint">${S.hint?"Escolha seu tamanho":""}</span></div>
   <div class="sizes" id="sizes">${p.tamanhos.map(t=>`<button class="sz ${sz===t?"on":""}" data-act="size" data-v="${t}">${t}</button>`).join("")}</div>
@@ -308,7 +309,7 @@ function render(){
   if(!S.bag.length){app.innerHTML=`<h1>Seu carrinho</h1><p>Seu carrinho está vazio.</p><button class="btn dark" style="max-width:280px" data-act="home">Voltar à coleção</button>`}
   else app.innerHTML=`<h1>Seu carrinho</h1><div class="two"><div>${S.bag.map((l,k)=>{const p=byId(l.id);return `<div class="line"><img src="${p.fotos[0].src}" alt="${p.nome}"><div><b>${p.nome}</b><div class="meta" style="margin:2px 0">Tamanho ${l.size} · ${money(p.preco)} un.</div>
    <div class="qty"><button data-act="minus" data-v="${k}" aria-label="Diminuir">−</button><b>${l.qty}</b><button data-act="plus" data-v="${k}" aria-label="Aumentar">+</button><span style="margin-left:10px">Subtotal ${money(l.qty*p.preco)}</span><button class="rm" data-act="rm" data-v="${k}">Remover</button></div></div></div>`}).join("")}</div>
-   <div class="panel"><div class="tot"><span>Subtotal</span><b>${money(sub())}</b></div><p class="meta">Frete calculado na finalização.</p><button class="btn" data-act="checkout">Finalizar compra</button><button class="btn sec" data-act="home">Continuar comprando</button></div></div>`;
+   <div class="panel"><div class="tot"><span>Subtotal</span><b>${money(sub())}</b></div><p class="meta">Frete calculado na finalização. Pagando com Pix, as peças têm 10% de desconto.</p><button class="btn" data-act="checkout">Finalizar compra</button><button class="btn sec" data-act="home">Continuar comprando</button></div></div>`;
  }else if(v==="checkout"){
   const casa=S.ship==="casa",a=S.addr;
   app.innerHTML=`<button class="back" data-act="bag">← Voltar ao carrinho</button><h1>Finalizar compra</h1><div class="demo"><b>Como funciona:</b> seu pedido é registrado na loja. Nenhuma cobrança é feita pelo site nem pelo WhatsApp. A loja confirma a disponibilidade e combina a retirada ou a entrega com você.</div>
@@ -318,18 +319,18 @@ function render(){
   ${casa?`<div class="panel" style="margin-bottom:10px"><button class="btn sec" style="margin:0 0 10px" data-act="fill">Preencher com dados de exemplo</button>
    ${[["nome","Nome completo"],["rua","Rua e número"],["bairro","Bairro"],["cidade","Cidade"],["cep","CEP"]].map(([k,l])=>`<input class="t" data-f="${k}" placeholder="${l}" value="${a[k]}">`).join("")}</div>`:""}
   <div class="lab">Forma de pagamento preferida <small>(sem cobrança pelo site; o pagamento é combinado com a loja)</small></div>
-  <label class="opt ${S.pay==="pix"?"on":""}"><input type="radio" name="pay" data-act="pay" data-v="pix" ${S.pay==="pix"?"checked":""}>Pix</label>
+  <label class="opt ${S.pay==="pix"?"on":""}"><input type="radio" name="pay" data-act="pay" data-v="pix" ${S.pay==="pix"?"checked":""}>Pix <small>(10% de desconto nas peças)</small></label>
   <label class="opt ${S.pay==="cartao"?"on":""}"><input type="radio" name="pay" data-act="pay" data-v="cartao" ${S.pay==="cartao"?"checked":""}>Cartão <small>(sem digitar número)</small></label>
   <div class="lab">Presente</div><label class="opt ${S.gift?"on":""}"><input type="checkbox" data-act="gift" ${S.gift?"checked":""}>Embalar para presente <small>(sem cobrança)</small></label>${S.gift?`<textarea class="t" data-f2="giftMsg" placeholder="Mensagem do cartão (opcional)">${esc(S.giftMsg)}</textarea>`:""}</div>
   <div class="panel"><b class="serif" style="font-size:20px">Revisão</b>${S.bag.map(l=>{const p=byId(l.id);return `<div class="tot"><span>${l.qty}× ${p.nome} (${l.size})</span><span>${money(l.qty*p.preco)}</span></div>`}).join("")}
-  <div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>${casa?"Frete":"Retirada na loja"}</span><span>${money(frete())}</span></div>${S.gift?`<div class="tot"><span>Embalagem para presente</span><span>${money(0)}</span></div>`:""}<div class="tot big"><span>Total</span><span>${money(sub()+frete())}</span></div>
+  <div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>${casa?"Frete":"Retirada na loja"}</span><span>${money(frete())}</span></div>${S.gift?`<div class="tot"><span>Embalagem para presente</span><span>${money(0)}</span></div>`:""}${descPix()?`<div class="tot"><span>Desconto Pix (10%)</span><span>−${money(descPix())}</span></div>`:""}<div class="tot big"><span>Total</span><span>${money(sub()+frete()-descPix())}</span></div>
   <button class="btn" data-act="finish">Concluir pedido</button><div class="err">${S.err}</div></div></div>`;
  }else if(v==="done"){
   const o=S.order;
   app.innerHTML=`<h1>Pedido registrado</h1><div class="demo">Recebemos seu pedido. Nenhuma cobrança foi feita; a loja vai confirmar a disponibilidade e combinar a retirada ou a entrega com você.</div><div class="panel" style="max-width:560px"><p>Número do pedido: <b>${o.num}</b></p>
   ${o.lines.map(l=>`<div class="tot"><span>${l.qty}× ${l.nome} (${l.size})</span><span>${money(l.qty*l.preco)}</span></div>`).join("")}
-  <div class="tot"><span>Subtotal</span><span>${money(o.sub)}</span></div><div class="tot"><span>${o.ship==="casa"?"Frete":"Retirada na loja em Dias d’Ávila"}</span><span>${money(o.frete)}</span></div><div class="tot big"><span>Total</span><span>${money(o.sub+o.frete)}</span></div>
-  <p class="meta">Forma de pagamento preferida: ${o.pay==="pix"?"Pix":"Cartão"}</p>${o.gift?`<p class="meta">Embalagem para presente${o.giftMsg?`: “${esc(o.giftMsg)}”`:""}</p>`:""}<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent("Olá! Fiz o pedido "+o.num+" no site: "+o.lines.map(l=>l.qty+"x "+l.nome+" ("+l.size+")").join(", ")+". Total "+money(o.sub+o.frete)+".")}">Avisar a loja pelo WhatsApp</a><button class="btn dark" data-act="home">Voltar à coleção</button></div>`;
+  <div class="tot"><span>Subtotal</span><span>${money(o.sub)}</span></div><div class="tot"><span>${o.ship==="casa"?"Frete":"Retirada na loja em Dias d’Ávila"}</span><span>${money(o.frete)}</span></div>${o.desc?`<div class="tot"><span>Desconto Pix (10%)</span><span>−${money(o.desc)}</span></div>`:""}<div class="tot big"><span>Total</span><span>${money(o.sub+o.frete-(o.desc||0))}</span></div>
+  <p class="meta">Forma de pagamento preferida: ${o.pay==="pix"?"Pix":"Cartão"}</p>${o.gift?`<p class="meta">Embalagem para presente${o.giftMsg?`: “${esc(o.giftMsg)}”`:""}</p>`:""}<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent("Olá! Fiz o pedido "+o.num+" no site: "+o.lines.map(l=>l.qty+"x "+l.nome+" ("+l.size+")").join(", ")+". Total "+money(o.sub+o.frete-(o.desc||0))+(o.desc?" (com 10% de desconto no Pix)":"")+".")}">Avisar a loja pelo WhatsApp</a><button class="btn dark" data-act="home">Voltar à coleção</button></div>`;
  }
  mount();
  setupCategoryCarousel();
@@ -396,9 +397,9 @@ document.addEventListener("click",e=>{
   if(nm.length<2||fn.length<10){S.err="Informe seu nome e seu WhatsApp com DDD.";render();return}
   if(S.ship==="casa"&&Object.values(S.addr).some(x=>!x.trim())){S.err="Preencha o endereço ou use os dados de exemplo.";render();return}
   S.sending=true;S.err="";
-  const lines=S.bag.map(l=>({...l,nome:byId(l.id).nome,preco:byId(l.id).preco})),sb=sub(),fr=frete();
+  const lines=S.bag.map(l=>({...l,nome:byId(l.id).nome,preco:byId(l.id).preco})),sb=sub(),fr=frete(),dc=descPix();
   fetch(SB+"/rest/v1/rpc/loja_create_order",{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json"},body:JSON.stringify({p:{name:nm,phone:fn,fulfillment:S.ship==="casa"?"delivery":"pickup",payment:S.pay,gift:S.gift,giftMessage:S.giftMsg,address:S.ship==="casa"?S.addr:null,items:S.bag.map(l=>({id:l.id,size:l.size,qty:l.qty}))}})})
-  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(num=>{S.order={num,lines,sub:sb,frete:fr,ship:S.ship,pay:S.pay,gift:S.gift,giftMsg:S.giftMsg};S.bag=[];save();S.gift=false;S.giftMsg="";S.sending=false;go("done")})
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(num=>{S.order={num,lines,sub:sb,frete:fr,desc:dc,ship:S.ship,pay:S.pay,gift:S.gift,giftMsg:S.giftMsg};S.bag=[];save();S.gift=false;S.giftMsg="";S.sending=false;go("done")})
   .catch(()=>{S.sending=false;S.err="Não conseguimos registrar o pedido agora. Tente de novo ou fale com a loja pelo WhatsApp.";render()})}
 });
 document.addEventListener("input",e=>{const d=e.target.dataset;if(d.f)S.addr[d.f]=e.target.value;if(d.f2)S[d.f2]=e.target.value;
@@ -482,8 +483,8 @@ h1::after{width:40px;height:3px;background:var(--red);border-radius:2px}
 .wab{font-size:13px!important;padding:8px 16px!important}
 .acts .btn{font-size:13px;letter-spacing:0}
 /* o preço vira etiqueta de loja */
-.card .pr{display:inline-block;position:relative;margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;letter-spacing:0;padding:5px 12px 5px 20px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
-.card .pr::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff}
+.card .pr{margin-top:8px;font-size:15px;letter-spacing:0}
+
 .card .nm{font-family:Inter,sans-serif;font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink)}
 .fav{color:var(--red)}.fav.on{color:#fff}
 /* fundos das fotos e menu sem tom creme */
@@ -513,8 +514,12 @@ header :focus-visible,footer :focus-visible{outline-color:#fff}
 .rc{background:none;border:0;padding:0;text-align:left;scroll-snap-align:start;cursor:pointer}
 .rc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--fr)}
 .rc span{display:block;font-size:14px;line-height:1.3;margin-top:10px;color:var(--ink)}
-.rc b{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px 4px 18px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
+.rc .pp{justify-content:flex-start;margin-top:6px;font-size:14px}
 header .sections{flex-wrap:wrap}
+.pp{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 8px}
+.pp s{color:var(--mut);font-size:.85em;font-weight:400}.pp b{color:var(--red);font-weight:700}.pp small{color:var(--mut);font-size:.8em;font-weight:400}
+.li .pp{font-size:13px;margin-top:4px}.price .pp{gap:4px 10px}.price .pp s{font-size:.7em}.price .pp small{font-size:.6em}
+.pixnote{margin-top:-14px}.addbar b small{font-size:12px;font-weight:500;color:var(--mut)}
 .car.one .arr,.car.one .cap{display:none}
 .fav{color:#b9a7a8}.fav.on{color:#fff}
 @media(max-width:700px){.look-controls{display:block}.look-controls .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.look-controls .chips::-webkit-scrollbar{display:none}.look-controls .chip{flex:none}.look-controls .chips.sm{margin-top:8px}}
@@ -537,12 +542,12 @@ function enhance(){
  document.body.classList.toggle("tem-barra",!!p);
  if(!p){if(bar)bar.remove();return}
  if(bar&&bar.dataset.pid!==p.id){bar.remove();bar=null}
- if(!bar)document.body.insertAdjacentHTML("beforeend",'<div class="addbar" data-pid="'+p.id+'"><b>'+money(p.preco)+'</b><button class="btn" data-act="add">Adicionar ao carrinho</button></div>');
+ if(!bar)document.body.insertAdjacentHTML("beforeend",'<div class="addbar" data-pid="'+p.id+'"><b>'+money(pix(p.preco))+'<small> no Pix</small></b><button class="btn" data-act="add">Adicionar ao carrinho</button></div>');
  var box=app.querySelector(".prod");
  if(box&&!box.querySelector(".look")){
   var o=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.sessao||"feminina")===(p.sessao||"feminina")});
   o=o.filter(function(x){return x.categoria!==p.categoria}).concat(o.filter(function(x){return x.categoria===p.categoria})).slice(0,3);
-  if(o.length)box.insertAdjacentHTML("beforeend",'<div class="look"><h2>Complete o look</h2><div>'+o.map(function(x){return '<button class="li" data-act="open" data-v="'+x.id+'"><img alt="" src="'+esc(x.fotos[0].src)+'"><span>'+esc(x.nome)+'</span><b>'+money(x.preco)+'</b></button>'}).join("")+'</div></div>');
+  if(o.length)box.insertAdjacentHTML("beforeend",'<div class="look"><h2>Complete o look</h2><div>'+o.map(function(x){return '<button class="li" data-act="open" data-v="'+x.id+'"><img alt="" src="'+esc(x.fotos[0].src)+'"><span>'+esc(x.nome)+'</span>'+pp(x.preco)+'</button>'}).join("")+'</div></div>');
  }
 }
 new MutationObserver(enhance).observe(app,{childList:true,subtree:true});
