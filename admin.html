@@ -77,7 +77,7 @@ async function resize(file){
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
   return new Promise(ok=>c.toBlob(ok,"image/jpeg",.85));
 }
-const SECOES={feminina:"Feminino",masculina:"Masculino",infantil:"Infantil",academia:"Academia"};
+const SECOES={feminina:"Feminino",masculina:"Masculino",praia:"Praia",academia:"Academia",infantil:"Infantil"};
 const TAMS=["PP","P","M","G","GG","Único"];
 async function sobeFoto(arq,id){const blob=await resize(arq),path=id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+".jpg";
   await api("/storage/v1/object/loja-produtos/"+path,{method:"POST",body:blob,headers:{"Content-Type":"image/jpeg"}});
@@ -112,7 +112,7 @@ function formNova(onOk){
   return d}
 async function loadProducts(){
   const rows=await api("/rest/v1/loja_produtos?select=*&order=cadastrado_no_painel.desc,created_at.desc,nome");
-  const box=$("products"),cats=h("datalist",{id:"cats"});[...new Set(rows.map(r=>r.categoria).filter(Boolean).concat(["Vestidos","Conjuntos","Shorts","Camisas","Camisetas","Saias","Blusas","Macaquinhos","Calças"]))].forEach(c=>cats.append(h("option",{value:c})));
+  const box=$("products"),cats=h("datalist",{id:"cats"});[...new Set(rows.map(r=>r.categoria).filter(Boolean).concat(["Vestidos","Conjuntos","Shorts","Camisas","Camisetas","Saias","Blusas","Macaquinhos","Calças","Biquínis","Maiôs","Saídas de praia"]))].forEach(c=>cats.append(h("option",{value:c})));
   const busca=h("input",{type:"search",className:"busca",placeholder:"Procurar peça pelo nome"});
   box.replaceChildren(cats,h("p",{className:"muted",textContent:"Mude preço, promoção, estoque e fotos e toque em Salvar. A loja mostra as mudanças na hora. Quando o estoque de um tamanho chega a zero, ele aparece esgotado; com 1 ou 2 peças, a loja avisa “Últimas unidades”."}),formNova(()=>loadProducts()),busca);
   const cards=[];
