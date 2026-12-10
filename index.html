@@ -346,12 +346,10 @@ const TITULO0=document.title;function render(){if(S.view!=="pagina")document.tit
   const promos=PRODUCTS.filter(p=>p.promocao).sort((a,b)=>offDe(b)-offDe(a));
   const novos=PRODUCTS.filter(p=>p.novidade&&!p.promocao).slice(0,10);
   const maxOff=promos.length?Math.round(Math.max(...promos.map(offDe))*100):0;
-  const secs=[["feminina","Feminino","Vestidos, conjuntos e looks de festa"],["masculina","Masculino","Camisas, camisetas e shorts"],["academia","Academia","Conjuntos e macaquinhos fitness"],["infantil","Infantil","Para os pequenos"]].map(([k,n,x])=>{const q=PRODUCTS.find(p=>(p.sessao||"feminina")===k);return q?`<button class="ini-sec" data-act="section" data-v="${k}"><img loading="lazy" alt="" src="${esc(q.capaColecao||q.noCorpo||q.fotos[0].src)}"><span><b>${n}</b><small>${x}</small></span></button>`:""}).join("");
   app.innerHTML=`${heroBanners()}
   ${promos.length?`<section class="rail ini-promo" aria-labelledby="ini-p"><div class="rail-h"><div><h2 id="ini-p">Promoções</h2><p class="ini-sub">Até ${maxOff}% off em peças selecionadas, por tempo limitado.</p></div><button class="lk" data-act="browse" data-group="Promoções" data-v="Todas">Ver todas</button></div><div class="rail-t">${promos.map(card).join("")}</div></section>`:""}
   <section class="ini-faixa" aria-label="Vantagens"><div><b>10% off</b><span>em todas as peças, sem cupom</span></div><div><b>Retirada grátis</b><span>na loja em Dias d’Ávila</span></div><div><b>Entrega</b><span>em Camaçari, Mata de São João e Dias d’Ávila</span></div></section>
-  ${novos.length?`<section class="rail" aria-labelledby="ini-n"><div class="rail-h"><div><h2 id="ini-n">Novidades</h2><p class="ini-sub">Acabaram de chegar na loja.</p></div><button class="lk" data-act="browse" data-group="Novidades" data-v="Todas">Ver todas</button></div><div class="rail-t">${novos.map(card).join("")}</div></section>`:""}
-  <section class="ini-secs" aria-labelledby="ini-s"><div class="rail-h"><h2 id="ini-s">Compre por seção</h2></div><div class="ini-secs-g">${secs}</div></section>`;
+  ${novos.length?`<section class="rail" aria-labelledby="ini-n"><div class="rail-h"><div><h2 id="ini-n">Novidades</h2><p class="ini-sub">Acabaram de chegar na loja.</p></div><button class="lk" data-act="browse" data-group="Novidades" data-v="Todas">Ver todas</button></div><div class="rail-t">${novos.map(card).join("")}</div></section>`:""}`;
  }else if(v==="shop"){
   const favorites = S.filter==="Favoritos";
   const sectionProducts = S.browse ? PRODUCTS.filter(p=>matchesBrowse(p,S.browse.group,S.browse.sub)) : favorites ? PRODUCTS : PRODUCTS.filter(p=>(p.sessao || "feminina")===S.section);
