@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração · Lojão São Sebastião</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fcfaf8;color:#302126;font:16px/1.5 system-ui,sans-serif}header{background:#a81725;color:#fff;text-align:center;padding:18px;font-weight:700}main{max-width:820px;margin:28px auto;padding:0 16px}section{background:#fff;border:1px solid #e5d9d7;padding:clamp(16px,4vw,30px);margin:18px 0}h1{font:30px Georgia,serif;margin:0 0 14px}label{display:block;margin:12px 0}input,select{display:block;width:100%;font:inherit;padding:9px;border:1px solid #9c898a;border-radius:4px;background:#fff}button{background:#a81725;color:#fff;padding:9px 16px;border:0;border-radius:4px;cursor:pointer;font:inherit}button:disabled{opacity:.55}button.sec{background:#fff;color:#a81725;border:1px solid #a81725}a{color:#84212a}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.card{border:1px solid #e5d9d7;padding:12px;margin:12px 0;border-radius:6px}.card h3{margin:0 0 4px;font-size:16px}.muted{color:#6b5f5f;font-size:14px}.row{display:grid;grid-template-columns:64px 1fr;gap:12px}.row img{width:64px;height:80px;object-fit:cover;background:#eee;border-radius:4px}.g2{display:grid;grid-template-columns:1fr 120px;gap:8px;margin:6px 0}.chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{width:auto}.st{color:#d99a10;letter-spacing:2px}#message:empty{display:none}
+*{box-sizing:border-box}body{margin:0;background:#fcfaf8;color:#302126;font:16px/1.5 system-ui,sans-serif}header{background:#a81725;color:#fff;text-align:center;padding:18px;font-weight:700}main{max-width:820px;margin:28px auto;padding:0 16px}section{background:#fff;border:1px solid #e5d9d7;padding:clamp(16px,4vw,30px);margin:18px 0}h1{font:30px Georgia,serif;margin:0 0 14px}label{display:block;margin:12px 0}input,select{display:block;width:100%;font:inherit;padding:9px;border:1px solid #9c898a;border-radius:4px;background:#fff}button{background:#a81725;color:#fff;padding:9px 16px;border:0;border-radius:4px;cursor:pointer;font:inherit}button:disabled{opacity:.55}button.sec{background:#fff;color:#a81725;border:1px solid #a81725}a{color:#84212a}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.card{border:1px solid #e5d9d7;padding:12px;margin:12px 0;border-radius:6px}.card h3{margin:0 0 4px;font-size:16px}.muted{color:#6b5f5f;font-size:14px}.row{display:grid;grid-template-columns:64px 1fr;gap:12px}.row img{width:64px;height:80px;object-fit:cover;background:#eee;border-radius:4px}.g2{display:grid;grid-template-columns:1fr 120px;gap:8px;margin:6px 0}.chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{width:auto}.st{color:#d99a10;letter-spacing:2px}#message:empty{display:none}#message{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);text-align:center;background:#302126;color:#fff;padding:10px 18px;border-radius:999px;margin:0;max-width:92vw;z-index:9}.tabs{flex-wrap:wrap}.tabs button{min-width:120px}.wa{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;text-decoration:none;padding:9px 14px;border-radius:4px;margin-top:8px;font-size:15px}.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.acoes select{width:auto;flex:1;min-width:180px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.est{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.est label{margin:0;display:flex;align-items:center;gap:6px;font-size:14px}.est input{width:64px;padding:6px}.tams{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.tams label{display:flex;gap:6px;align-items:center;margin:0}.tams input{width:auto}textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #9c898a;border-radius:4px;min-height:80px}.fotos3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fotos3 label{margin:0;font-size:14px}.badge{display:inline-block;background:#d61b26;color:#fff;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}.cid{display:grid;grid-template-columns:1.3fr .7fr 1.4fr auto;gap:8px;align-items:end;margin:8px 0}.cid label{margin:0;font-size:14px}.busca{margin:0 0 10px}details.novo{border:2px dashed #d9c3c1;border-radius:6px;padding:12px;margin:12px 0}details.novo summary{cursor:pointer;font-weight:700;color:#a81725}@media(max-width:560px){.cid{grid-template-columns:1fr 1fr}.cid .rm,.cid label:nth-child(3){grid-column:span 2}}
 </style></head>
 <body><header>Lojão São Sebastião</header><main><a href="index.html">← Voltar à loja</a>
 <section id="entry"><h1>Área administrativa</h1><form id="login"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><button>Entrar</button></form></section>
-<section hidden id="panel"><div class="tabs"><button id="t1">Pedidos</button><button class="sec" id="t2">Produtos</button><button class="sec" id="t3">Avaliações</button></div>
-<div id="orders"></div><div id="products" hidden></div><div id="reviews" hidden></div><p><button class="sec" id="logout">Sair</button></p></section><p role="status" id="message"></p></main>
+<section hidden id="panel"><div class="tabs"><button id="t1">Pedidos</button><button class="sec" id="t2">Peças</button><button class="sec" id="t4">Entrega</button><button class="sec" id="t3">Avaliações</button></div>
+<div id="orders"></div><div id="products" hidden></div><div id="frete" hidden></div><div id="reviews" hidden></div><p><button class="sec" id="logout">Sair</button></p></section><p role="status" id="message"></p></main>
 <script>
 const base="https://adaonkarjydjjweueisd.supabase.co";
 const key="sb_publishable_cjT8bVQFji5jTixYCo640g_t8NlU8p4";
@@ -21,11 +21,11 @@ async function api(path,o={}){
   if(!r.ok)throw Error("Erro "+r.status);
   return r.status===204?null:r.json().catch(()=>null);
 }
-function say(t){$("message").textContent=t}
-function clearPanel(){clearTimeout(expiry);token="";$("orders").replaceChildren();$("products").replaceChildren();$("reviews").replaceChildren();$("panel").hidden=true;$("entry").hidden=false;$("login").reset()}
+let msgT;function say(t){$("message").textContent=t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>$("message").textContent="",4500)}
+function clearPanel(){clearTimeout(expiry);token="";$("orders").replaceChildren();$("products").replaceChildren();$("reviews").replaceChildren();$("frete").replaceChildren();$("panel").hidden=true;$("entry").hidden=false;$("login").reset()}
 async function revoke(access){if(access)try{await fetch(base+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+access}})}catch{}}
-function tab(n){$("orders").hidden=n!==1;$("products").hidden=n!==2;$("reviews").hidden=n!==3;$("t1").className=n===1?"":"sec";$("t2").className=n===2?"":"sec";$("t3").className=n===3?"":"sec";if(n===3)loadReviews().catch(()=>$("reviews").replaceChildren(h("p",{className:"muted",textContent:"Não foi possível carregar as avaliações agora."})))}
-$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
+function tab(n){$("orders").hidden=n!==1;$("products").hidden=n!==2;$("reviews").hidden=n!==3;$("frete").hidden=n!==4;[1,2,3,4].forEach(k=>$("t"+k).className=n===k?"":"sec");if(n===4)loadFrete().catch(()=>$("frete").replaceChildren(h("p",{className:"muted",textContent:"Não foi possível carregar a entrega agora."})));if(n===3)loadReviews().catch(()=>$("reviews").replaceChildren(h("p",{className:"muted",textContent:"Não foi possível carregar as avaliações agora."})))}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("t4").onclick=()=>tab(4);
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
 async function loadReviews(){
   const rows=await api("/rest/v1/loja_avaliacoes?select=order_number,nota_entrega,nota_site,comentario,created_at&order=created_at.desc&limit=200");
@@ -36,24 +36,39 @@ async function loadReviews(){
   for(const r of rows)box.append(h("div",{className:"card"},h("h3",{textContent:"Pedido "+r.order_number}),h("p",{className:"muted",textContent:new Date(r.created_at).toLocaleString("pt-BR")}),h("p",{},h("span",{textContent:"Entrega/retirada: "}),h("b",{className:"st",textContent:stars(r.nota_entrega)}),h("br"),h("span",{textContent:"Compra pelo site: "}),h("b",{className:"st",textContent:stars(r.nota_site)})),r.comentario?h("p",{textContent:"“"+r.comentario+"”"}):""));
 }
 
+const LOJA_END="Avenida Getúlio Vargas, 44, Centro, Dias d’Ávila (segunda a sábado, das 10h às 17h)";
+const SITE="https://lojaosaosebastiao.vercel.app";
+function msgStatus(o,st){const n=(o.customer_name||"").trim().split(/\s+/)[0]||"tudo bem",p="pedido "+o.order_number;
+  return ({pending:`Olá, ${n}! Recebemos o seu ${p} na Loja São Sebastião. Já estamos conferindo as peças e falamos com você em seguida.`,
+    awaiting_payment:`Olá, ${n}! O seu ${p} está separado e aguardando o pagamento. Assim que pagar, é só mandar o comprovante por aqui.`,
+    paid:`Olá, ${n}! Pagamento do ${p} confirmado. Obrigada pela compra!`,
+    processing:`Olá, ${n}! O seu ${p} já está em preparação.`,
+    ready:`Olá, ${n}! O seu ${p} está pronto para retirada na loja: ${LOJA_END}.`,
+    shipped:`Olá, ${n}! O seu ${p} saiu para entrega e chega em breve.`,
+    completed:`Olá, ${n}! O seu ${p} foi concluído. Obrigada por comprar com a gente! Se puder, avalie a sua experiência em ${SITE} (Minha conta › Meus pedidos).`,
+    cancelled:`Olá, ${n}. O seu ${p} foi cancelado. Se tiver qualquer dúvida, é só responder esta mensagem.`})[st]||`Olá, ${n}! Atualização do seu ${p}: ${statusNames[st]||st}.`}
+function linkWa(fone,txt){return "https://wa.me/"+(fone.length<=11?"55":"")+fone+"?text="+encodeURIComponent(txt)}
 async function loadOrders(){
-  const rows=await api("/rest/v1/orders?select=order_number,status,fulfillment,total,created_at,customer_name,customer_phone,items,address&order=created_at.desc&limit=50");
+  const rows=await api("/rest/v1/orders?select=order_number,status,fulfillment,total,shipping,created_at,customer_name,customer_phone,items,address,notes&order=created_at.desc&limit=50");
   const box=$("orders");box.replaceChildren();
   if(!rows.length){box.append(h("p",{className:"muted",textContent:"Ainda não há pedidos registrados."}));return}
+  box.append(h("p",{className:"muted",textContent:"Ao mudar o status, toque em “Avisar no WhatsApp”: a mensagem para a cliente já vem escrita."}));
   for(const o of rows){
-    const sel=h("select");
+    const sel=h("select");sel.setAttribute("aria-label","Status do pedido "+o.order_number);
     for(const[k,v]of Object.entries(statusNames))sel.append(h("option",{value:k,textContent:v,selected:k===o.status}));
     if(!statusNames[o.status])sel.prepend(h("option",{value:o.status,textContent:o.status,selected:true}));
-    sel.onchange=async()=>{sel.disabled=true;try{await api("/rest/v1/orders?order_number=eq."+encodeURIComponent(o.order_number),{method:"PATCH",json:{status:sel.value}});say("Status do pedido "+o.order_number+" atualizado.")}catch(e){say("Não foi possível atualizar o status.")}sel.disabled=false};
     const fone=String(o.customer_phone||"").replace(/\D/g,"");
+    const wa=fone?h("a",{className:"wa",target:"_blank",rel:"noopener",textContent:"Avisar no WhatsApp"}):"";
+    const atual=()=>{if(wa)wa.href=linkWa(fone,msgStatus(o,sel.value))};atual();
+    sel.onchange=async()=>{sel.disabled=true;try{await api("/rest/v1/orders?order_number=eq."+encodeURIComponent(o.order_number),{method:"PATCH",json:{status:sel.value}});o.status=sel.value;atual();say("Status atualizado. Toque em “Avisar no WhatsApp” para avisar a cliente.");if(wa){wa.style.outline="3px solid #1f9d55";wa.style.outlineOffset="2px";setTimeout(()=>wa.style.outline="",2500)}}catch(e){say("Não foi possível atualizar o status.")}sel.disabled=false};
     const addr=o.address?[o.address.rua,o.address.bairro,o.address.cidade,o.address.cep].filter(Boolean).join(", "):"";
     box.append(h("div",{className:"card"},
       h("h3",{textContent:[o.order_number,o.created_at?new Date(o.created_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):""].filter(Boolean).join(" · ")}),
-      h("div",{textContent:[o.customer_name,o.fulfillment==="pickup"?"Retirada na loja":"Entrega",money(o.total)].filter(Boolean).join(" · ")}),
-      fone?h("div",{className:"muted"},"WhatsApp: ",h("a",{href:"https://wa.me/"+(fone.length<=11?"55":"")+fone,target:"_blank",rel:"noopener",textContent:fone})):"",
+      h("div",{textContent:[o.customer_name,o.fulfillment==="pickup"?"Retirada na loja":"Entrega ("+money(o.shipping||0)+")",money(o.total)].filter(Boolean).join(" · ")}),
+      fone?h("div",{className:"muted",textContent:"WhatsApp: "+fone}):"",
       addr?h("div",{className:"muted",textContent:"Endereço: "+addr}):"",
-      h("ul",{},(o.items||[]).map(i=>h("li",{textContent:i.qty+"× "+i.name+" ("+i.size+") · "+money(i.price*i.qty)}))),
-      sel));
+      h("ul",{},(o.items||[]).map(i=>h("li",{textContent:i.qty+"× "+i.name+" ("+i.size+") · "+money((i.price_paid||i.price)*i.qty)}))),
+      h("div",{className:"acoes"},sel,wa)));
   }
 }
 async function resize(file){
@@ -62,27 +77,83 @@ async function resize(file){
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
   return new Promise(ok=>c.toBlob(ok,"image/jpeg",.85));
 }
+const SECOES={feminina:"Feminino",masculina:"Masculino",infantil:"Infantil",academia:"Academia"};
+const TAMS=["PP","P","M","G","GG","Único"];
+async function sobeFoto(arq,id){const blob=await resize(arq),path=id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+".jpg";
+  await api("/storage/v1/object/loja-produtos/"+path,{method:"POST",body:blob,headers:{"Content-Type":"image/jpeg"}});
+  return base+"/storage/v1/object/public/loja-produtos/"+path}
+const num=v=>parseFloat(String(v).replace(/\./g,"").replace(",","."));
+function campoEstoque(tams,est){const w=h("div",{className:"est"}),inp={};
+  for(const t of tams){inp[t]=h("input",{type:"number",min:0,step:1,inputMode:"numeric",placeholder:"–",value:est&&est[t]!=null?est[t]:""});w.append(h("label",{},t+":",inp[t]))}
+  return{el:w,ler(){const e={};for(const t in inp){const v=inp[t].value.trim();if(v!=="")e[t]=Math.max(0,parseInt(v,10)||0)}return e}}}
+function promoSel(v){const s=h("select");for(const p of [10,15,20,25,30,40,50])s.append(h("option",{value:p,textContent:p===10?"10% (padrão da loja)":p+"% de promoção",selected:p===v}));return s}
+function formNova(onOk){
+  const d=h("details",{className:"novo"},h("summary",{textContent:"+ Cadastrar nova peça"}));
+  const nome=h("input",{maxLength:120,placeholder:"Ex.: Vestido midi de linho"}),sec=h("select");for(const[k,v]of Object.entries(SECOES))sec.append(h("option",{value:k,textContent:v}));
+  const cat=h("input",{placeholder:"Ex.: Vestidos",maxLength:40});cat.setAttribute("list","cats");const _c=0,cor=h("input",{placeholder:"Ex.: Verde-oliva",maxLength:40}),preco=h("input",{inputMode:"decimal",placeholder:"Ex.: 149,90"}),promo=promoSel(10);
+  const desc=h("textarea",{maxLength:600,placeholder:"Como é a peça: modelagem, tecido, detalhes."});
+  const marc={},tw=h("div",{className:"tams"});for(const t of TAMS){marc[t]=h("input",{type:"checkbox",checked:["P","M","G"].includes(t)});tw.append(h("label",{},marc[t],t))}
+  let est=campoEstoque(["P","M","G"],{}),estBox=h("div",{},est.el);
+  Object.values(marc).forEach(c=>c.onchange=()=>{const v=est.ler();est=campoEstoque(TAMS.filter(t=>marc[t].checked),v);estBox.replaceChildren(est.el)});
+  const f1=h("input",{type:"file",accept:"image/*"}),f2=h("input",{type:"file",accept:"image/*"}),f3=h("input",{type:"file",accept:"image/*"});
+  const btn=h("button",{textContent:"Cadastrar peça"});
+  btn.onclick=async()=>{const n=num(preco.value),tams=TAMS.filter(t=>marc[t].checked);
+    if(nome.value.trim().length<3){say("Escreva o nome da peça.");return}if(!(n>0)){say("Confira o preço.");return}if(!cat.value.trim()){say("Escreva a categoria.");return}
+    if(!tams.length){say("Marque pelo menos um tamanho.");return}if(!f1.files[0]){say("Escolha a foto da frente.");return}
+    btn.disabled=true;say("Enviando fotos…");
+    try{const id=nome.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+"-"+Date.now().toString(36).slice(-4);
+      const fotos=[];for(const f of [f1,f2,f3])if(f.files[0])fotos.push(await sobeFoto(f.files[0],id));
+      await api("/rest/v1/loja_produtos",{method:"POST",json:{id,nome:nome.value.trim(),preco:n,ativo:true,foto_url:fotos[0],fotos,sessao:sec.value,categoria:cat.value.trim(),cor:cor.value.trim()||null,descricao:desc.value.trim()||null,tamanhos:tams,estoque:est.ler(),promo_pct:+promo.value,cadastrado_no_painel:true}});
+      say("“"+nome.value.trim()+"” cadastrada e já aparece na loja.");onOk()}catch(e){say("Não foi possível cadastrar. "+e.message);btn.disabled=false}};
+  d.append(h("label",{},"Nome da peça",nome),h("div",{className:"g3"},h("label",{},"Seção",sec),h("label",{},"Categoria",cat),h("label",{},"Cor",cor)),
+    h("div",{className:"g3"},h("label",{},"Preço (R$)",preco),h("label",{},"Desconto",promo)),h("label",{},"Descrição",desc),
+    h("div",{},h("b",{textContent:"Tamanhos"}),tw),h("div",{},h("b",{textContent:"Estoque por tamanho "}),h("span",{className:"muted",textContent:"(deixe em branco para não controlar)"}),estBox),
+    h("div",{className:"fotos3"},h("label",{},"Foto da frente*",f1),h("label",{},"Diagonal",f2),h("label",{},"Costas",f3)),btn);
+  return d}
 async function loadProducts(){
-  const rows=await api("/rest/v1/loja_produtos?select=id,nome,preco,ativo,foto_url&order=nome");
-  const box=$("products");box.replaceChildren(h("p",{className:"muted",textContent:"Mude nome, preço, disponibilidade ou a foto principal e toque em Salvar. A loja mostra as mudanças na hora de abrir."}));
+  const rows=await api("/rest/v1/loja_produtos?select=*&order=cadastrado_no_painel.desc,created_at.desc,nome");
+  const box=$("products"),cats=h("datalist",{id:"cats"});[...new Set(rows.map(r=>r.categoria).filter(Boolean).concat(["Vestidos","Conjuntos","Shorts","Camisas","Camisetas","Saias","Blusas","Macaquinhos","Calças"]))].forEach(c=>cats.append(h("option",{value:c})));
+  const busca=h("input",{type:"search",className:"busca",placeholder:"Procurar peça pelo nome"});
+  box.replaceChildren(cats,h("p",{className:"muted",textContent:"Mude preço, promoção, estoque e fotos e toque em Salvar. A loja mostra as mudanças na hora. Quando o estoque de um tamanho chega a zero, ele aparece esgotado; com 1 ou 2 peças, a loja avisa “Últimas unidades”."}),formNova(()=>loadProducts()),busca);
+  const cards=[];
   for(const p of rows){
-    const nome=h("input",{value:p.nome,maxLength:120}),preco=h("input",{value:String(p.preco).replace(".",","),inputMode:"decimal"}),ativo=h("input",{type:"checkbox",checked:p.ativo}),foto=h("input",{type:"file",accept:"image/*"});
-    const img=h("img",{alt:"",src:p.foto_url||""}),btn=h("button",{textContent:"Salvar"});
+    const nome=h("input",{value:p.nome,maxLength:120}),preco=h("input",{value:Number(p.preco).toFixed(2).replace(".",","),inputMode:"decimal"}),promo=promoSel(p.promo_pct||10),ativo=h("input",{type:"checkbox",checked:p.ativo}),foto=h("input",{type:"file",accept:"image/*"});
+    const est=campoEstoque(p.tamanhos&&p.tamanhos.length?p.tamanhos:["P","M","G"],p.estoque||{});
+    const img=h("img",{alt:"",src:p.foto_url||p.fotos?.[0]||"fotos/"+p.id+"-frente.jpg",onerror(){this.onerror=null;this.src=""}}),btn=h("button",{textContent:"Salvar"});
     btn.onclick=async()=>{
-      const n=parseFloat(preco.value.replace(",","."));
+      const n=num(preco.value);
       if(!(n>0)||nome.value.trim().length<2){say("Confira o nome e o preço.");return}
       btn.disabled=true;
       try{
-        let foto_url=p.foto_url;
-        if(foto.files[0]){const blob=await resize(foto.files[0]),path=p.id+"-"+Date.now()+".jpg";
-          await api("/storage/v1/object/loja-produtos/"+path,{method:"POST",body:blob,headers:{"Content-Type":"image/jpeg"}});
-          foto_url=base+"/storage/v1/object/public/loja-produtos/"+path}
-        await api("/rest/v1/loja_produtos?id=eq."+encodeURIComponent(p.id),{method:"PATCH",json:{nome:nome.value.trim(),preco:n,ativo:ativo.checked,foto_url,updated_at:new Date().toISOString()}});
-        p.foto_url=foto_url;img.src=foto_url||"";foto.value="";say("“"+nome.value.trim()+"” salvo.");
+        let foto_url=p.foto_url,fotos=p.fotos||[];
+        if(foto.files[0]){foto_url=await sobeFoto(foto.files[0],p.id);if(fotos.length)fotos=[foto_url,...fotos.slice(1)]}
+        await api("/rest/v1/loja_produtos?id=eq."+encodeURIComponent(p.id),{method:"PATCH",json:{nome:nome.value.trim(),preco:n,ativo:ativo.checked,foto_url,fotos,promo_pct:+promo.value,estoque:est.ler(),updated_at:new Date().toISOString()}});
+        p.foto_url=foto_url;p.fotos=fotos;if(foto_url)img.src=foto_url;foto.value="";say("“"+nome.value.trim()+"” salva.");
+        tag.hidden=+promo.value===10;tag.textContent=promo.value+"% off";
       }catch(e){say("Não foi possível salvar. "+e.message)}
       btn.disabled=false};
-    box.append(h("div",{className:"card row"},img,h("div",{},nome,h("div",{className:"g2"},preco,foto),h("label",{className:"chk"},ativo,"Disponível na loja"),btn)));
+    const tag=h("span",{className:"badge",textContent:(p.promo_pct||10)+"% off",hidden:(p.promo_pct||10)===10});
+    const c=h("div",{className:"card row"},img,h("div",{},h("div",{className:"muted"},SECOES[p.sessao]||"",p.categoria?" · "+p.categoria:"",tag),nome,h("div",{className:"g3"},h("label",{},"Preço (R$)",preco),h("label",{},"Desconto",promo)),h("div",{},h("b",{textContent:"Estoque "}),h("span",{className:"muted",textContent:"(em branco = sem controle)"}),est.el),h("label",{},"Trocar foto principal",foto),h("label",{className:"chk"},ativo,"Disponível na loja"),btn));
+    c.dataset.n=p.nome.toLowerCase();cards.push(c);box.append(c);
   }
+  busca.oninput=()=>{const q=busca.value.trim().toLowerCase();cards.forEach(c=>c.hidden=q&&!c.dataset.n.includes(q))};
+}
+async function loadFrete(){
+  const rows=await api("/rest/v1/loja_config?select=valor&chave=eq.frete");
+  const cfg=rows[0]?.valor||{cidades:[],gratis_acima:null},box=$("frete"),lista=h("div");
+  const linha=c=>{const nome=h("input",{value:c.nome||"",placeholder:"Cidade"}),valor=h("input",{value:c.valor!=null?Number(c.valor).toFixed(2).replace(".",","):"",inputMode:"decimal"}),prazo=h("input",{value:c.prazo||"",placeholder:"Ex.: 1 a 2 dias úteis"});
+    const rm=h("button",{className:"sec rm",type:"button",textContent:"Remover"});const el=h("div",{className:"cid"},h("label",{},"Cidade",nome),h("label",{},"Valor (R$)",valor),h("label",{},"Prazo",prazo),rm);
+    rm.onclick=()=>el.remove();el.ler=()=>({nome:nome.value.trim(),valor:num(valor.value),prazo:prazo.value.trim()});return el};
+  (cfg.cidades||[]).forEach(c=>lista.append(linha(c)));
+  const add=h("button",{className:"sec",type:"button",textContent:"+ Adicionar cidade"});add.onclick=()=>lista.append(linha({}));
+  const gratis=h("input",{inputMode:"decimal",placeholder:"Deixe em branco para não ter",value:cfg.gratis_acima!=null?String(cfg.gratis_acima).replace(".",","):""});
+  const salvar=h("button",{textContent:"Salvar entrega"});
+  salvar.onclick=async()=>{const cidades=[...lista.children].map(e=>e.ler()).filter(c=>c.nome);
+    if(cidades.some(c=>!(c.valor>=0))){say("Confira os valores do frete.");return}
+    const g=gratis.value.trim()?num(gratis.value):null;if(g!==null&&!(g>0)){say("Confira o valor do frete grátis.");return}
+    salvar.disabled=true;try{await api("/rest/v1/loja_config?chave=eq.frete",{method:"PATCH",json:{valor:{cidades,gratis_acima:g},updated_at:new Date().toISOString()}});say("Entrega salva. O site já usa os novos valores.")}catch(e){say("Não foi possível salvar. "+e.message)}salvar.disabled=false};
+  box.replaceChildren(h("div",{className:"card"},h("h3",{textContent:"Cidades atendidas"}),h("p",{className:"muted",textContent:"A cliente digita o CEP na finalização e o site mostra o valor e o prazo da cidade dela. Cidades fora da lista só podem retirar na loja."}),lista,add),
+    h("div",{className:"card"},h("h3",{textContent:"Frete grátis"}),h("label",{},"Frete grátis em compras a partir de (R$)",gratis)),salvar);
 }
 $("login").addEventListener("submit",async event=>{
   event.preventDefault();
